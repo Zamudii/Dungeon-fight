@@ -1,0 +1,294 @@
+[gd_scene format=3 uid="uid://ck44xfuq2lekw"]
+
+[ext_resource type="Script" uid="uid://be2jacucvdq7f" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://dwquugftt256b" path="res://stats.gd" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://bpi7r81u6gda4" path="res://Damage_boxes/Hurtbox.gd" id="2_md0e3"]
+
+[sub_resource type="Resource" id="Resource_5uy6h"]
+script = ExtResource("2_4ra3w")
+health = 3
+max_health = 3
+metadata/_custom_type_script = "uid://dwquugftt256b"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8tegq"]
+load_path = "res://.godot/imported/slime.png-94dab37bc2fdc1a4889fd9eb4d4b53fd.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_md0e3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_4ra3w"]
+resource_name = "death"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [28, 29, 30, 31, 32]
+}
+
+[sub_resource type="Animation" id="Animation_5uy6h"]
+resource_name = "hurt"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [20, 21, 22, 23]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 7]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_xwavj"]
+resource_name = "running"
+length = 0.7
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 16, 17, 18, 19, 20]
+}
+
+[sub_resource type="Animation" id="Animation_nenq2"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_md484"]
+_data = {
+&"RESET": SubResource("Animation_md0e3"),
+&"death": SubResource("Animation_4ra3w"),
+&"hurt": SubResource("Animation_5uy6h"),
+&"idle": SubResource("Animation_c4w8v"),
+&"running": SubResource("Animation_xwavj"),
+&"walk": SubResource("Animation_nenq2")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7p1mj"]
+animation = &"running"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ipns3"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_md0e3"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ra3w"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8qclf"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w8i8w"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_otmr2"]
+advance_mode = 2
+advance_expression = "can_see_player()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wtq4b"]
+advance_mode = 2
+advance_expression = "not can_see_player()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c4w8v"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xwavj"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nenq2"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_md484"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5uy6h"]
+advance_mode = 2
+advance_expression = "velocity == Vector2(0,0)"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8qclf"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ra3w"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_j0cyh"]
+states/attack/node = SubResource("AnimationNodeAnimation_7p1mj")
+states/attack/position = Vector2(513, 190)
+states/chase/node = SubResource("AnimationNodeAnimation_ipns3")
+states/chase/position = Vector2(379, 190)
+states/death/node = SubResource("AnimationNodeAnimation_md0e3")
+states/death/position = Vector2(664, 78)
+states/hurt/node = SubResource("AnimationNodeAnimation_4ra3w")
+states/hurt/position = Vector2(469, 18)
+states/idle/node = SubResource("AnimationNodeAnimation_8qclf")
+states/idle/position = Vector2(379, 100)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w8i8w"), "idle", "chase", SubResource("AnimationNodeStateMachineTransition_otmr2"), "chase", "idle", SubResource("AnimationNodeStateMachineTransition_wtq4b"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_c4w8v"), "chase", "attack", SubResource("AnimationNodeStateMachineTransition_xwavj"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_nenq2"), "attack", "chase", SubResource("AnimationNodeStateMachineTransition_md484"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_5uy6h"), "hurt", "death", SubResource("AnimationNodeStateMachineTransition_8qclf"), "death", "End", SubResource("AnimationNodeStateMachineTransition_4ra3w")]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_g0wcc"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s1ycm"]
+graph_offset = Vector2(-389, 108)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_g0wcc")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_j0cyh")
+nodes/StateMachine/position = Vector2(-120, 160)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 7.0
+
+[node name="slime" type="CharacterBody2D" unique_id=265278192]
+z_index = 2
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_md0e3")
+range = null
+stats = SubResource("Resource_5uy6h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=728514298]
+texture = SubResource("CompressedTexture2D_8tegq")
+hframes = 7
+vframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=945206216]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_7p1mj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=895967305]
+libraries/ = SubResource("AnimationLibrary_md484")
+speed_scale = 0.5
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1884012569]
+tree_root = SubResource("AnimationNodeBlendTree_s1ycm")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 0.7000000000000028
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=807673059]
+target_position = Vector2(8, 0)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=200449888]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_md0e3")
+metadata/_custom_type_script = "uid://bpi7r81u6gda4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=540442143]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_md0e3")

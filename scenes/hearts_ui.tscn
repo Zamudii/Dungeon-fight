@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cxtgg77xuir6w"]
+
+[ext_resource type="Texture2D" uid="uid://j0lru3hnnh6g" path="res://art/heart/HeartEmpty.png" id="1_h0tmb"]
+[ext_resource type="Script" uid="uid://ce8iwtxmfhfqt" path="res://scripts/hearts_ui.gd" id="1_upw2t"]
+[ext_resource type="Resource" uid="uid://b6mmh4pa8d0hu" path="res://PlayerStats/PlayerStats.tres" id="2_bdwml"]
+[ext_resource type="Texture2D" uid="uid://dcsxw8yk68r" path="res://art/heart/HeartFull.png" id="2_upw2t"]
+[ext_resource type="Texture2D" uid="uid://bumxjghrw50rp" path="res://art/heart/HpUI.png" id="3_bdwml"]
+
+[node name="HeartsUI" type="Control" unique_id=971392915]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_upw2t")
+player_stats = ExtResource("2_bdwml")
+
+[node name="HeartsEmpty" type="TextureRect" parent="." unique_id=842122982]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 49.0
+offset_bottom = 13.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_h0tmb")
+stretch_mode = 1
+
+[node name="HeartsFull" type="TextureRect" parent="." unique_id=822134220]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 49.0
+offset_bottom = 13.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_upw2t")
+stretch_mode = 1
+
+[node name="HPText" type="TextureRect" parent="." unique_id=1141043180]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+texture = ExtResource("3_bdwml")
